@@ -1,0 +1,1 @@
+export default defineBackground(() => { browser.runtime.onInstalled.addListener(({ reason }: { reason: string }) => console.info(`[Fast-Trans] installed: ${reason}`)); browser.runtime.onMessage.addListener((message: { type?: string }) => { if (message?.type === 'GET_STATUS') return Promise.resolve({ ok: true, version: browser.runtime.getManifest().version }); }); });

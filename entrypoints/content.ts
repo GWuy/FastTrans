@@ -1,0 +1,1 @@
+export default defineContentScript({ matches: ['*://*/*'], main() { const supported = document.body?.innerText.trim().length > 0; browser.runtime.sendMessage({ type: 'CONTENT_DETECTED', supported, url: location.href }).catch(() => undefined); } });

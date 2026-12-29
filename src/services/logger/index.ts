@@ -1,0 +1,2 @@
+export type LogLevel='DEBUG'|'INFO'|'WARN'|'ERROR'; const rank={DEBUG:0,INFO:1,WARN:2,ERROR:3}; const min=import.meta.env?.DEV?'DEBUG':'INFO';
+export const logger=Object.fromEntries((Object.keys(rank) as LogLevel[]).map(level=>[level.toLowerCase(),(...args:unknown[])=>{if(rank[level]>=rank[min]) console[level==='ERROR'?'error':level==='WARN'?'warn':level==='INFO'?'info':'debug']('[Fast-Trans]',...args)}])) as Record<Lowercase<LogLevel>,(...args:unknown[])=>void>;

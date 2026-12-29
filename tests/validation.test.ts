@@ -1,0 +1,2 @@
+import {describe,expect,it} from 'vitest'; import {translationRequestSchema} from '../src/features/translation/types/schemas';
+describe('translation schemas',()=>{it('accepts a request',()=>expect(translationRequestSchema.safeParse({id:'1',sourceText:'hello',sourceLanguage:'en',targetLanguage:'vi',provider:'demo',createdAt:new Date().toISOString()}).success).toBe(true));it('rejects empty text',()=>expect(translationRequestSchema.safeParse({id:'1',sourceText:'',sourceLanguage:'en',targetLanguage:'vi',provider:'demo',createdAt:'now'}).success).toBe(false))});

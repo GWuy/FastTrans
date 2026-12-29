@@ -1,0 +1,1 @@
+import {z} from 'zod'; export const translationRequestSchema=z.object({id:z.string(),sourceText:z.string().min(1),sourceLanguage:z.string(),targetLanguage:z.string(),provider:z.string(),createdAt:z.string()}); export const translationResultSchema=translationRequestSchema.extend({originalText:z.string(),translatedText:z.string(),duration:z.number().nonnegative()});

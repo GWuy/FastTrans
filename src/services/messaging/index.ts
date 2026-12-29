@@ -1,0 +1,1 @@
+export type Message={type:'GET_STATUS'}|{type:'CONTENT_DETECTED';supported:boolean;url:string}; export type MessageResponse={ok:boolean;version?:string}; export const messageService={send(message:Message){return browser.runtime.sendMessage(message) as Promise<MessageResponse>}};
